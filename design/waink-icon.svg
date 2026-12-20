@@ -1,27 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
-  <radialGradient id="bg" cx=".5" cy=".37" r=".77">
-    <stop stop-color="#285c9a"/><stop offset=".48" stop-color="#152750"/><stop offset="1" stop-color="#141026"/>
-  </radialGradient>
-  <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bdfaff"/><stop offset="1" stop-color="#16b2dc"/></linearGradient>
-  <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9aeff"/><stop offset="1" stop-color="#6258dd"/></linearGradient>
-  <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc6e6"/><stop offset="1" stop-color="#ed579f"/></linearGradient>
-  <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd4a4"/><stop offset="1" stop-color="#f774a3"/></linearGradient>
-  <linearGradient id="e" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a3fff0"/><stop offset="1" stop-color="#02bfae"/></linearGradient>
-  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0ffff"/><stop offset=".5" stop-color="#765cfa"/><stop offset="1" stop-color="#fa8bcf"/></linearGradient>
-  <radialGradient id="lens"><stop stop-color="#496ac0"/><stop offset="1" stop-color="#141635"/></radialGradient>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182e3e"/><stop offset=".6" stop-color="#19223d"/><stop offset="1" stop-color="#322038"/></linearGradient>
+<radialGradient id="sphere" cx=".28" cy=".2" r=".98">
+<stop stop-color="#61d0ce"/><stop offset=".34" stop-color="#427fba"/><stop offset=".57" stop-color="#9c70ba"/><stop offset=".79" stop-color="#ed70ab"/><stop offset="1" stop-color="#87375d"/>
+</radialGradient>
+<radialGradient id="haze" cx=".75" cy=".75" r=".62"><stop stop-color="#ff9ccf" stop-opacity=".9"/><stop offset="1" stop-color="#ff72bb" stop-opacity="0"/></radialGradient>
+<linearGradient id="rim" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#ecfff9"/><stop offset=".35" stop-color="#83b8c9"/><stop offset=".58" stop-color="#cfc9f5"/><stop offset="1" stop-color="#f6b4d0"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2ffff"/><stop offset=".55" stop-color="#eae8ff"/><stop offset="1" stop-color="#ffc4e7"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity=".36"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<clipPath id="disc"><circle cx="512" cy="512" r="384"/></clipPath>
 </defs>
-<rect width="1024" height="1024" fill="url(#bg)"/>
-<circle cx="512" cy="512" r="371" fill="#0d1937" stroke="#5a6eb5" stroke-width="8"/>
-<circle cx="512" cy="512" r="348" fill="none" stroke="url(#rim)" stroke-width="18" opacity=".82"/>
-<g transform="translate(512 512)">
-  <path d="M-18-301Q119-299 213-207L75-116 0-150-91-84Z" fill="url(#a)"/>
-  <path d="M-18-301Q119-299 213-207L75-116 0-150-91-84Z" fill="url(#b)" transform="rotate(72)"/>
-  <path d="M-18-301Q119-299 213-207L75-116 0-150-91-84Z" fill="url(#c)" transform="rotate(144)"/>
-  <path d="M-18-301Q119-299 213-207L75-116 0-150-91-84Z" fill="url(#d)" transform="rotate(216)"/>
-  <path d="M-18-301Q119-299 213-207L75-116 0-150-91-84Z" fill="url(#e)" transform="rotate(288)"/>
+<rect width="1024" height="1024" fill="url(#back)"/>
+<circle cx="512" cy="530" r="399" fill="#090e20" opacity=".74"/>
+<circle cx="512" cy="512" r="390" fill="url(#sphere)" stroke="url(#rim)" stroke-width="15"/>
+<g clip-path="url(#disc)">
+<circle cx="512" cy="512" r="382" fill="url(#haze)"/>
+<ellipse cx="427" cy="264" rx="277" ry="125" fill="url(#glass)" transform="rotate(-23 427 264)"/>
+<!-- Original orbital scanning mark. Three separate curved arms rather than a game logo. -->
+<g fill="none" stroke="url(#beam)" stroke-width="56" stroke-linecap="round">
+<path d="M321 374C379 274 486 244 583 281C653 307 692 364 705 421"/>
+<path d="M729 535C722 648 643 724 533 740C435 753 358 706 316 631"/>
+<path d="M268 533C258 461 277 413 321 365" stroke-width="23" opacity=".68"/>
 </g>
-<circle cx="512" cy="512" r="112" fill="url(#lens)" stroke="#b6e7ff" stroke-width="12"/>
-<path d="M448 481v-33h33M543 448h33v33M576 543v33h-33M481 576h-33v-33" stroke="#e6fcff" stroke-width="13" stroke-linecap="round" fill="none"/>
-<circle cx="512" cy="512" r="18" fill="#ddfdff"/>
+<circle cx="512" cy="512" r="110" fill="#f4e1ff" opacity=".16"/>
+<circle cx="512" cy="512" r="90" fill="#322953" stroke="#f2f9ff" stroke-opacity=".85" stroke-width="10"/>
+<circle cx="512" cy="512" r="46" fill="#f1faff"/>
+<circle cx="498" cy="496" r="18" fill="white"/>
+<circle cx="512" cy="512" r="351" fill="none" stroke="#ffffff" stroke-width="4" opacity=".22"/>
+</g>
 </svg>
