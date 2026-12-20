@@ -47,7 +47,7 @@ function audio(kind,force=false){
    return true
   }).catch(e=>{
    if(sequence===soundSequence){
-    set('audioStatus','Audio was blocked. Tap Test sound in Safari.');
+    set('audioStatus','Audio was blocked. Enable sound and scan again in Safari.');
     console.warn('Playback could not start',e);
    }
    return false;
@@ -55,14 +55,9 @@ function audio(kind,force=false){
  }catch(e){set('audioStatus','Audio unavailable in this browser. Open Waink in Safari.');return Promise.resolve(false)}
 }
 function soundUI(){set('soundToggle',soundEnabled?'♫':'×');$('soundToggle').title=soundEnabled?'Sound on':'Sound off';$('soundToggle').setAttribute('aria-pressed',String(soundEnabled))}
-soundUI();$('soundPreview').onclick=()=>{soundEnabled=true;try{localStorage.setItem('wainkSound','on')}catch{}soundUI();set('audioStatus','Starting audio…');audio('preview',true);pulse()};
+soundUI();
 $('soundToggle').onclick=()=>{soundEnabled=!soundEnabled;try{localStorage.setItem('wainkSound',soundEnabled?'on':'off')}catch{}soundUI();if(soundEnabled)audio('preview');else{media.pause();set('audioStatus','Sound muted.')}};
 media.addEventListener('error',()=>set('audioStatus','Sound file could not load. Refresh the page in Safari.'));
-let demoTimer;
-$('demoScan').onclick=()=>{
- clearTimeout(demoTimer);$('demoPop').classList.add('hidden');set('popLabel','DEMO · VEHICLE MATCH');set('popName','2023 CHEVROLET CORVETTE STINGRAY');set('popYears','6.2L V8');set('popConfidence','RWD');set('popPriceLabel','ILLUSTRATIVE MARKET VALUE');set('popValue','$68,000');set('popRange','');set('frameStatus','DEMO SCANNING');set('scanStatus','Simulating a vehicle discovery…');audio('preview',true);pulse();
- demoTimer=setTimeout(()=>{$('demoPop').classList.remove('hidden');set('frameStatus','DEMO MATCH');set('scanStatus','Example result only — no vehicle was identified.');},480)
-};
 $('dismissDemo').onclick=()=>{$('demoPop').classList.add('hidden');set('frameStatus','READY');set('scanStatus','Capture a vehicle to start a real scan.')};
 document.querySelectorAll('nav button, .switch button').forEach(b=>b.addEventListener('click',()=>audio('tick')));
 function pulse(){const p=$('scanPulse');p.classList.remove('run');void p.offsetWidth;p.classList.add('run');if(navigator.vibrate)navigator.vibrate([20,30,12])}
